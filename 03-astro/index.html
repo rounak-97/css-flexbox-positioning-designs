@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Explore ASTRO Winter Armor II, a premium winter jacket with advanced thermal protection and functional design." />
+    <title>ASTRO. — ASTRO WINTER ARMOR II</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <div class="astro-container">
+            <!-- Navbar -->
+            <header class="navbar">
+                <div class="nav-left">
+                    <a href="#" class="logo">ASTRO<span>.</span></a>
+
+                    <button type="button" class="nav-icon menu-toggle" id="menuToggle" aria-label="Toggle navigation"
+                        aria-expanded="false" aria-controls="navLinks">
+                        <i class="ri-menu-line"></i>
+                    </button>
+
+                    <nav class="nav-links" id="navLinks">
+                        <a href="#products" class="active">PRODUCTS</a>
+                        <a href="#category">CATEGORY</a>
+                        <a href="#about">ABOUT US</a>
+                        <a href="#contact" id="contactLink">CONTACT</a>
+                    </nav>
+                </div>
+
+                <div class="nav-right">
+                    <div class="nav-search" id="navSearchBox">
+                        <input type="text" id="navSearchInput" placeholder="Search beige, red, black, white..."
+                            aria-label="Search colorways" />
+                        <button type="button" class="nav-icon" id="searchBtn" aria-label="Search">
+                            <i class="ri-search-line"></i>
+                        </button>
+                    </div>
+                    <button type="button" class="nav-icon cart-trigger" id="cartBtn" aria-label="Cart">
+                        <i class="ri-shopping-cart-2-line"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </button>
+                    <div class="profile-wrap">
+                        <button type="button" class="nav-icon" id="userBtn" aria-label="Account">
+                            <i class="ri-user-line"></i>
+                        </button>
+                        <div class="profile-popover hidden" id="profileMenu">
+                            <div class="profile-head">
+                                <span class="profile-badge">VIP TIER</span>
+                                <strong>ALEX MERCER</strong>
+                                <p>alex.mercer@astro-lab.io</p>
+                            </div>
+                            <div class="profile-links">
+                                <button type="button" id="viewWishlistProfile">
+                                    <i class="ri-heart-line"></i> Saved Items (<span id="profileWishCount">0</span>)
+                                </button>
+                                <button type="button" id="viewOrdersProfile">
+                                    <i class="ri-truck-line"></i> Track Express Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Product Showcase -->
+            <main class="hero" id="products">
+                <!-- Product Details -->
+                <section class="hero-left">
+                    <span class="tag-new">NEW</span>
+                    <h1 class="product-title">
+                        ASTRO<br />WINTER<br />ARMOR <span>II</span>
+                    </h1>
+                    <p class="product-price">$560</p>
+
+                    <div class="desc-box">
+                        <h2 class="label-sm">DESCRIPTION</h2>
+                        <p class="desc-text">
+                            A next-gen cold war jacket. The essence of retro style and the
+                            resilience you need for extreme winter conditions. Engineered to
+                            provide versatile function for your winter wardrobe, accented
+                            with strategic utility details.
+                        </p>
+                        <p class="desc-more hidden" id="descMore">
+                            Crafted with 3-layer windproof nylon shell, 750-fill thermal
+                            baffles rated to -30°C, orange storm hood lining, and modular
+                            sleeve cargo pockets.
+                        </p>
+                        <button type="button" class="link-btn" id="readMoreBtn">
+                            READ MORE <i class="ri-arrow-right-s-line"></i>
+                        </button>
+                    </div>
+
+                    <div class="accordions">
+                        <div class="accordion-item">
+                            <button type="button" class="accordion-btn">
+                                <span>MATERIAL & CARE</span>
+                                <i class="ri-arrow-down-s-line"></i>
+                            </button>
+                            <div class="accordion-content">
+                                <p>
+                                    100% Water-Repellent Technical Nylon Shell. Recycled
+                                    down-alternative thermal fill. Cold gentle wash, line dry.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button type="button" class="accordion-btn">
+                                <span>SHIPPING & RETURNS</span>
+                                <i class="ri-arrow-down-s-line"></i>
+                            </button>
+                            <div class="accordion-content">
+                                <p>
+                                    Free express shipping on orders over $250. 30-day
+                                    hassle-free returns and size exchanges.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Product Viewer -->
+                <section class="hero-center">
+                    <div class="jacket-stage" id="jacketStage">
+                        <img src="./assets/images/jacket-beige.jpg" alt="ASTRO Winter Armor II" id="mainJacket" />
+                        <span class="zoom-hint"><i class="ri-zoom-in-line"></i> Click to inspect</span>
+                    </div>
+
+                    <div class="quick-specs">
+                        <div class="spec-item">
+                            <i class="ri-snowflake-line"></i>
+                            <span>EXTREME WARMTH</span>
+                        </div>
+                        <div class="spec-item">
+                            <i class="ri-shield-cross-line"></i>
+                            <span>WIND RESISTANT</span>
+                        </div>
+                        <div class="spec-item">
+                            <i class="ri-quill-pen-line"></i>
+                            <span>LIGHTWEIGHT</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Product Options -->
+                <aside class="hero-right">
+                    <div class="selector-group">
+                        <h2 class="selector-title">SIZE</h2>
+                        <div class="size-row">
+                            <button type="button" class="size-btn" data-size="S">S</button>
+                            <button type="button" class="size-btn active" data-size="M">
+                                M
+                            </button>
+                            <button type="button" class="size-btn" data-size="L">L</button>
+                            <button type="button" class="size-btn" data-size="XL">
+                                XL
+                            </button>
+                        </div>
+                        <button type="button" class="link-btn" id="sizeGuideBtn">
+                            SIZE GUIDE <i class="ri-arrow-right-s-line"></i>
+                        </button>
+                    </div>
+
+                    <div class="selector-group">
+                        <h2 class="selector-title">COLOR</h2>
+                        <div class="color-grid">
+                            <button type="button" class="color-card active" data-color="beige">
+                                <span class="color-thumb"><img src="./assets/images/jacket-beige.jpg"
+                                        alt="Beige" /></span>
+                                <span class="color-name">BEIGE</span>
+                            </button>
+
+                            <button type="button" class="color-card" data-color="red">
+                                <span class="color-thumb"><img src="./assets/images/jacket-red.jpg" alt="Red" /></span>
+                                <span class="color-name">RED</span>
+                            </button>
+
+                            <button type="button" class="color-card" data-color="black">
+                                <span class="color-thumb"><img src="./assets/images/jacket-black.jpg"
+                                        alt="Black" /></span>
+                                <span class="color-name">BLACK</span>
+                            </button>
+
+                            <button type="button" class="color-card" data-color="white">
+                                <span class="color-thumb"><img src="./assets/images/jacket-white.jpg"
+                                        alt="White" /></span>
+                                <span class="color-name">WHITE</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="button" class="btn-wishlist" id="wishlistBtn">
+                            <i class="ri-heart-line" id="wishlistIcon"></i>
+                            <span id="wishlistLabel">ADD TO WISHLIST</span>
+                        </button>
+
+                        <button type="button" class="btn-bag" id="addBagBtn">
+                            <span id="bagLabel">ADD TO BAG</span>
+                            <i class="ri-shopping-bag-line" id="bagIcon"></i>
+                        </button>
+                    </div>
+                </aside>
+            </main>
+
+            <!-- Product Features -->
+            <section class="features-strip" id="category">
+                <div class="feature-card">
+                    <div class="feature-img">
+                        <img src="./assets/images/feat-1-beige.jpg" alt="3X Water-Repellent" id="feat1" />
+                    </div>
+                    <div class="feature-info">
+                        <h3>3X<br />WATER-REPELLENT</h3>
+                        <p>
+                            The fabric repels rain, snow and moisture while keeping you dry
+                            and comfortable.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-img">
+                        <img src="./assets/images/feat-2-beige.jpg" alt="3D Areas Puffered" id="feat2" />
+                    </div>
+                    <div class="feature-info">
+                        <h3>3D AREAS<br />PUFFERED</h3>
+                        <p>
+                            Strategically padded zones trap heat and maximize insulation
+                            without the bulk.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-img">
+                        <img src="./assets/images/feat-3-beige.jpg" alt="Insulation" id="feat3" />
+                    </div>
+                    <div class="feature-info">
+                        <h3>INSULATION</h3>
+                        <p>
+                            Advanced thermal filling locks in warmth up to -30°C for extreme
+                            conditions.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-img">
+                        <img src="./assets/images/feat-4-beige.jpg" alt="Utility Pockets" id="feat4" />
+                    </div>
+                    <div class="feature-info">
+                        <h3>UTILITY<br />POCKETS</h3>
+                        <p>Multi-functional pockets for secure storage on the go.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trust Badges -->
+            <footer class="trust-bar" id="about">
+                <div class="trust-item">
+                    <i class="ri-grid-line fabric-mesh"></i>
+                    <div>
+                        <h4>PREMIUM FABRICS</h4>
+                        <p>Durable, high-performance materials.</p>
+                    </div>
+                </div>
+
+                <div class="trust-item">
+                    <i class="ri-shield-cross-line"></i>
+                    <div>
+                        <h4>THERMAL PROTECTION</h4>
+                        <p>Built for extreme winter climates.</p>
+                    </div>
+                </div>
+
+                <div class="trust-item">
+                    <i class="ri-record-circle-line"></i>
+                    <div>
+                        <h4>DESIGNED FOR FUNCTION</h4>
+                        <p>Every detail serves a purpose.</p>
+                    </div>
+                </div>
+
+                <div class="trust-item">
+                    <i class="ri-star-line"></i>
+                    <div>
+                        <h4>LIMITED EDITION</h4>
+                        <p>Exclusive drops, limited quantities.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Size Guide Modal -->
+    <div class="modal-overlay hidden" id="sizeModal">
+        <div class="modal-box">
+            <div class="modal-top">
+                <div>
+                    <span class="modal-kicker">ASTRO WINTER ARMOR II</span>
+                    <h3>SIZE & FIT CHART</h3>
+                </div>
+                <div class="modal-actions">
+                    <div class="unit-toggle" id="unitToggle">
+                        <button type="button" class="unit-btn active" data-unit="cm">
+                            CM
+                        </button>
+                        <button type="button" class="unit-btn" data-unit="in">IN</button>
+                    </div>
+                    <button type="button" class="close-btn" id="closeSizeModal" aria-label="Close">
+                        <i class="ri-close-line"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="size-chart" id="sizeChart">
+                <div class="chart-row chart-head">
+                    <span class="col-size">SIZE</span>
+                    <span class="col-num">CHEST</span>
+                    <span class="col-num">LENGTH</span>
+                    <span class="col-num">SLEEVE</span>
+                    <span class="col-fit">RECOMMENDED FIT</span>
+                </div>
+                <div class="chart-row" data-size="S">
+                    <span class="col-size">S</span>
+                    <span class="col-num" data-cm="116" data-in="45.7">116 cm</span>
+                    <span class="col-num" data-cm="66" data-in="26.0">66 cm</span>
+                    <span class="col-num" data-cm="63" data-in="24.8">63 cm</span>
+                    <span class="col-fit">Women M / Men S</span>
+                </div>
+                <div class="chart-row active-size" data-size="M">
+                    <span class="col-size">M</span>
+                    <span class="col-num" data-cm="122" data-in="48.0">122 cm</span>
+                    <span class="col-num" data-cm="68" data-in="26.8">68 cm</span>
+                    <span class="col-num" data-cm="65" data-in="25.6">65 cm</span>
+                    <span class="col-fit">Women L / Men M</span>
+                </div>
+                <div class="chart-row" data-size="L">
+                    <span class="col-size">L</span>
+                    <span class="col-num" data-cm="128" data-in="50.4">128 cm</span>
+                    <span class="col-num" data-cm="70" data-in="27.6">70 cm</span>
+                    <span class="col-num" data-cm="67" data-in="26.4">67 cm</span>
+                    <span class="col-fit">Men L</span>
+                </div>
+                <div class="chart-row" data-size="XL">
+                    <span class="col-size">XL</span>
+                    <span class="col-num" data-cm="134" data-in="52.8">134 cm</span>
+                    <span class="col-num" data-cm="72" data-in="28.3">72 cm</span>
+                    <span class="col-num" data-cm="69" data-in="27.2">69 cm</span>
+                    <span class="col-fit">Men XL</span>
+                </div>
+            </div>
+
+            <p class="modal-note">
+                <i class="ri-information-line"></i> Oversized cropped bomber fit. Take
+                your usual size for layering, or size down for a closer fit.
+            </p>
+        </div>
+    </div>
+
+    <!-- Shopping Bag -->
+    <div class="drawer-overlay hidden" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="drawer-head">
+            <h3>YOUR BAG (<span id="drawerCount">0</span>)</h3>
+            <button type="button" class="close-btn" id="closeDrawer" aria-label="Close shopping bag">
+                <i class="ri-close-line"></i>
+            </button>
+        </div>
+        <div class="drawer-body" id="cartItems">
+            <p class="empty-msg">Your bag is currently empty.</p>
+        </div>
+        <div class="drawer-foot">
+            <div class="subtotal-row">
+                <span>SUBTOTAL</span>
+                <strong id="cartSubtotal">$0</strong>
+            </div>
+            <button type="button" class="checkout-btn" id="checkoutBtn">
+                PROCEED TO CHECKOUT
+            </button>
+        </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="ri-information-fill" id="toastIcon" aria-hidden="true"></i>
+
+        <span id="toastMsg" role="status" aria-live="polite"></span>
+
+        <button type="button" class="toast-close" id="toastClose" aria-label="Dismiss notification">
+            <i class="ri-close-line"></i>
+        </button>
+    </div>
+
+    <!-- Product Gallery -->
+    <div class="lightbox-overlay hidden" id="lightboxModal">
+        <button type="button" class="lightbox-close" id="closeLightbox" aria-label="Close">
+            <i class="ri-close-line"></i>
+        </button>
+        <button type="button" class="lightbox-nav prev" id="prevImgBtn" aria-label="Previous image">
+            <i class="ri-arrow-left-s-line"></i>
+        </button>
+        <div class="lightbox-stage">
+            <img src="" alt="Product inspection view" id="lightboxImg" />
+            <p class="lightbox-caption" id="lightboxCaption"></p>
+        </div>
+        <button type="button" class="lightbox-nav next" id="nextImgBtn" aria-label="Next image">
+            <i class="ri-arrow-right-s-line"></i>
+        </button>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="./script.js"></script>
+</body>
+
+</html>

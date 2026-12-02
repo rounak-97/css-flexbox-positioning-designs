@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INSECT — Pachyteria equestris</title>
+
+  <!-- Google Fonts - Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet" />
+
+  <!-- Remix Icon -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <div class="split-screen" id="home">
+
+    <!-- Navigation -->
+    <header class="top-nav">
+      <div class="nav-left-group">
+        <a href="#home" class="brand-logo">INSECT</a>
+
+        <div class="search-pill">
+          <i class="ri-search-line" aria-hidden="true"></i>
+          <input type="text" id="taxonomySearch" placeholder="Search..." aria-label="Search classification"
+            spellcheck="false" />
+        </div>
+      </div>
+
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open navigation menu"
+        aria-expanded="false" aria-controls="primaryNavigation">
+        <i class="ri-menu-3-line" aria-hidden="true"></i>
+      </button>
+
+      <nav class="nav-right-group" id="primaryNavigation" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contactLink" id="contactLink">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Specimen image -->
+    <div class="cloche-centerpiece" id="gallery">
+      <img src="./assets/images/beetle-main.png" alt="Pachyteria equestris in glass cloche" id="specimenImg" />
+    </div>
+
+    <!-- Classification -->
+    <section class="panel-left" id="about" aria-label="Scientific classification">
+      <div class="classification-wrap">
+        <h2 class="vertical-title">Classification</h2>
+
+        <button type="button" class="classification-toggle" id="classificationToggle" aria-expanded="true"
+          aria-controls="taxonomyList">
+          <span>Scientific Classification</span>
+          <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+        </button>
+
+        <div class="taxonomy-list" id="taxonomyList">
+          <div class="taxonomy-item">
+            <div class="tax-rank"><span class="red-dot"></span> Class:</div>
+            <div class="tax-value">Insecta</div>
+          </div>
+
+          <div class="taxonomy-item">
+            <div class="tax-rank"><span class="red-dot"></span> Order:</div>
+            <div class="tax-value">Coleoptera</div>
+          </div>
+
+          <div class="taxonomy-item">
+            <div class="tax-rank"><span class="red-dot"></span> Family:</div>
+            <div class="tax-value">Cerambycidae</div>
+          </div>
+
+          <div class="taxonomy-item">
+            <div class="tax-rank"><span class="red-dot"></span> Sub-Family:</div>
+            <div class="tax-value">Cerambycinae</div>
+          </div>
+
+          <div class="taxonomy-item">
+            <div class="tax-rank"><span class="red-dot"></span> Tribe:</div>
+            <div class="tax-value">Callichromatini</div>
+          </div>
+
+          <div class="taxonomy-item">
+            <div class="tax-rank"><span class="red-dot"></span> Genus:</div>
+            <div class="tax-value">Pachyteria</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specimen details -->
+    <section class="panel-right" id="shop" aria-labelledby="speciesTitle">
+      <div class="specimen-card">
+        <h1 class="species-title" id="speciesTitle">Pachyteria<br />equestris</h1>
+
+        <div class="specs-row">
+          <div class="diagram-box">
+            <img src="./assets/images/beetle-diagram.png" alt="Beetle dorsal diagram" />
+            <span>32 mm</span>
+          </div>
+
+          <div class="meta-list">
+            <div class="meta-item">
+              <i class="ri-map-pin-line"></i>
+              <div>
+                <small>Locality:</small>
+                <span>Malaysia</span>
+              </div>
+            </div>
+
+            <div class="meta-item">
+              <i class="ri-men-line"></i>
+              <div>
+                <small>Sex:</small>
+                <span>Male</span>
+              </div>
+            </div>
+
+            <div class="meta-item">
+              <i class="ri-ruler-line"></i>
+              <div>
+                <small>Size:</small>
+                <span>32 mm / 12 mm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="specimen-price">$5.99</p>
+
+        <!-- View controls -->
+        <div class="toggles-group">
+          <div class="toggle-row" id="toggleAntennae" role="switch" aria-checked="false" tabindex="0">
+            <div class="toggle-switch">
+              <div class="toggle-knob"></div>
+            </div>
+            <span class="toggle-label">View detailed antennae</span>
+          </div>
+
+          <div class="toggle-row" id="toggleUnderside" role="switch" aria-checked="false" tabindex="0">
+            <div class="toggle-switch">
+              <div class="toggle-knob"></div>
+            </div>
+            <span class="toggle-label">View underside</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn-collect" id="collectBtn" aria-pressed="false">
+          <span id="collectLabel">Add to collection</span>
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Notifications -->
+  <div class="top-alert" id="topAlert" data-type="success">
+
+    <div class="toast-icon">
+      <i class="ri-checkbox-circle-fill" id="alertIcon" aria-hidden="true"></i>
+    </div>
+
+    <span class="toast-message" id="alertText" role="status" aria-live="polite" aria-atomic="true"></span>
+
+    <button type="button" class="toast-close" id="alertClose" aria-label="Dismiss notification" disabled>
+      <i class="ri-close-line" aria-hidden="true"></i>
+    </button>
+
+    <div class="toast-progress" id="alertProgress" aria-hidden="true"></div>
+
+  </div>
+
+  <!-- Custom Script -->
+  <script src="./script.js"></script>
+</body>
+
+</html>

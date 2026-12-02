@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A2 — CSS Flexbox &amp; Positioning Showcase</title>
+    <meta name="description"
+        content="Four interactive frontend design recreations for Sheryians Cohort 3.0, built with HTML, CSS and JavaScript." />
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet" />
+
+    <!-- Remix Icon CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./hub.css" />
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="hub-header">
+        <div class="header-container">
+            <div class="header-left">
+                <span class="cohort-badge">Sheryians Cohort 3.0</span>
+                <h1>A2 — CSS Flexbox &amp; Positioning Showcase</h1>
+                <p class="meta-line">
+                    Built by <strong>Rounak Kantha</strong>
+                    <span class="dot">•</span>
+                    HTML5 • CSS3 • JavaScript • Flexbox • Positioning
+                </p>
+            </div>
+
+            <div class="header-right">
+                <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme">
+                    <i class="ri-moon-line" aria-hidden="true"></i>
+                    <span>Dark</span>
+                </button>
+
+                <a href="https://github.com/rounak-97" target="_blank" rel="noopener noreferrer" class="repo-link">
+                    <i class="ri-github-fill" aria-hidden="true"></i>
+                    <span>GitHub Profile</span>
+                    <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Project showcase -->
+    <main class="hub-main">
+        <section class="projects-list" aria-label="Assignment Projects">
+
+            <!-- Card 01: ScaleX -->
+            <article class="project-card">
+                <div class="card-top">
+                    <span class="level-badge easy">01 • Easy</span>
+                    <span class="tech-tag">HTML5 • CSS3 • JS</span>
+                </div>
+
+                <a href="./01-scalex/index.html" target="_blank" rel="noopener noreferrer" class="preview-frame"
+                    aria-label="Open ScaleX demo (new tab)">
+                    <img src="./assets/previews/scalex.png" alt="ScaleX Insights & Blogs reference design" width="1402"
+                        height="1122" decoding="async" />
+                </a>
+
+                <div class="card-footer">
+                    <h2>ScaleX</h2>
+                    <a href="./01-scalex/index.html" target="_blank" rel="noopener noreferrer" class="demo-btn"
+                        aria-label="Live Demo: ScaleX (new tab)">
+                        <span>Live Demo</span>
+                        <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Card 02: Gunaforycter -->
+            <article class="project-card">
+                <div class="card-top">
+                    <span class="level-badge medium">02 • Medium</span>
+                    <span class="tech-tag">HTML5 • CSS3 • JS</span>
+                </div>
+
+                <a href="./02-gunaforycter/index.html" target="_blank" rel="noopener noreferrer" class="preview-frame"
+                    aria-label="Open Gunaforycter demo (new tab)">
+                    <img src="./assets/previews/gunaforycter.png" alt="Gunaforycter Beverage Menu reference design"
+                        width="1322" height="1190" decoding="async" />
+                </a>
+
+                <div class="card-footer">
+                    <h2>Gunaforycter</h2>
+                    <a href="./02-gunaforycter/index.html" target="_blank" rel="noopener noreferrer" class="demo-btn"
+                        aria-label="Live Demo: Gunaforycter (new tab)">
+                        <span>Live Demo</span>
+                        <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Card 03: ASTRO -->
+            <article class="project-card">
+                <div class="card-top">
+                    <span class="level-badge hard">03 • Hard</span>
+                    <span class="tech-tag">HTML5 • CSS3 • JS</span>
+                </div>
+
+                <a href="./03-astro/index.html" target="_blank" rel="noopener noreferrer" class="preview-frame"
+                    aria-label="Open ASTRO demo (new tab)">
+                    <img src="./assets/previews/astro.png" alt="ASTRO Winter Armor II reference design" width="1305"
+                        height="1205" decoding="async" loading="lazy" />
+                </a>
+
+                <div class="card-footer">
+                    <h2>ASTRO.</h2>
+                    <a href="./03-astro/index.html" target="_blank" rel="noopener noreferrer" class="demo-btn"
+                        aria-label="Live Demo: ASTRO (new tab)">
+                        <span>Live Demo</span>
+                        <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Card 04: INSECT -->
+            <article class="project-card">
+                <div class="card-top">
+                    <span class="level-badge extra">04 • Hard (Extra)</span>
+                    <span class="tech-tag">HTML5 • CSS3 • JS</span>
+                </div>
+
+                <a href="./04-insect/index.html" target="_blank" rel="noopener noreferrer" class="preview-frame"
+                    aria-label="Open INSECT demo (new tab)">
+                    <img src="./assets/previews/insect.png" alt="INSECT Pachyteria equestris reference design"
+                        width="1536" height="1024" decoding="async" loading="lazy" />
+                </a>
+
+                <div class="card-footer">
+                    <h2>INSECT</h2>
+                    <a href="./04-insect/index.html" target="_blank" rel="noopener noreferrer" class="demo-btn"
+                        aria-label="Live Demo: INSECT (new tab)">
+                        <span>Live Demo</span>
+                        <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="hub-footer">
+        <div class="footer-container">
+            <p>Sheryians Coding School — Cohort 3.0 (Assignment Two)</p>
+            <p>Crafted by <strong>Rounak Kantha</strong></p>
+        </div>
+    </footer>
+
+    <!-- Theme controls -->
+    <script src="./hub.js"></script>
+
+</body>
+
+</html>

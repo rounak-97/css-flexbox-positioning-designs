@@ -1,0 +1,1431 @@
+:root {
+    --bg-white: #fdfdfd;
+    --bg-red: #b72c25;
+    --accent-sand: #d9bf94;
+    --accent-sand-hover: #e5cda6;
+    --accent-gold: #f2d39e;
+    --text-dark: #171d1b;
+    --text-muted: #303532;
+    --text-light: #ffffff;
+    --border-soft: #dedede;
+    --brand-green: #132e28;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 50/50 split-screen shell */
+.split-screen {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    position: relative;
+    isolation: isolate;
+}
+
+.panel-left {
+    width: 50%;
+    min-height: 100vh;
+    background: linear-gradient(135deg,
+            #ffffff 0%,
+            var(--bg-white) 100%);
+    padding: 120px 15% 60px 5.8%;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.panel-right {
+    width: 50%;
+    min-height: 100vh;
+    background: linear-gradient(135deg,
+            #bd3930 0%,
+            var(--bg-red) 55%,
+            #b32922 100%);
+    color: var(--text-light);
+    padding: 140px 4% 60px 19.5%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    position: relative;
+}
+
+/* Top navigation bar */
+.top-nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 38px 3.4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 20;
+}
+
+.nav-left-group {
+    width: 39%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: clamp(35px, 6.4vw, 100px);
+}
+
+.brand-logo {
+    font-size: clamp(26px, 2.3vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--brand-green);
+    text-decoration: none;
+}
+
+.search-pill {
+    width: clamp(220px, 22.3vw, 360px);
+    height: 52px;
+    background-color: #eeeeee;
+    border-radius: 999px;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    border: 1px solid transparent;
+    transition: border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.search-pill:focus-within {
+    background-color: #ffffff;
+    border-color: #d4d0ca;
+}
+
+.search-pill i {
+    font-size: 24px;
+    color: #6b6863;
+}
+
+.search-pill input {
+    width: 100%;
+    border: none;
+    background: none;
+    outline: none;
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    color: var(--text-dark);
+}
+
+.nav-right-group {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(20px, 2.2vw, 36px);
+    padding-right: 1%;
+}
+
+.nav-right-group a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    font-size: clamp(14px, 1.05vw, 16px);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-light);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 10px 0;
+}
+
+.nav-right-group a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 5px;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.2s ease;
+}
+
+.nav-right-group a:hover::after,
+.nav-right-group a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.nav-right-group a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+/* Specimen image */
+.cloche-centerpiece {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    width: min(30vw, 54vh);
+    height: 69vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    pointer-events: none;
+    mix-blend-mode: normal;
+}
+
+.cloche-centerpiece img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: none;
+    transition: opacity 0.2s ease,
+        transform 0.25s ease;
+}
+
+.cloche-centerpiece::before {
+    content: "";
+    position: absolute;
+    bottom: 1%;
+    left: 12%;
+    width: 82%;
+    height: 5%;
+    background: rgba(0, 0, 0, 0.28);
+    border-radius: 50%;
+    filter: blur(18px);
+    z-index: 0;
+}
+
+.cloche-centerpiece img.fading {
+    opacity: 0.35;
+}
+
+/* Left white panel — classification */
+.classification-wrap {
+    display: flex;
+    align-items: center;
+    gap: clamp(35px, 4.5vw, 70px);
+}
+
+.vertical-title {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(40px, 3.8vw, 60px);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.3px;
+    color: var(--brand-green);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    flex-shrink: 0;
+}
+
+.taxonomy-list {
+    width: clamp(180px, 14vw, 220px);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.taxonomy-item {
+    position: relative;
+    padding: 14px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+/* Minimal separator underneath text */
+.taxonomy-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 29px;
+    right: 10px;
+    height: 1px;
+    background-color: var(--border-soft);
+}
+
+/* Classification labels */
+.tax-rank {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(15px, 1.05vw, 17px);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+    transition: color 0.2s ease;
+}
+
+/* Classification bullet */
+.red-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--bg-red);
+    flex-shrink: 0;
+}
+
+/* Classification values */
+.tax-value {
+    padding-left: 19px;
+    font-size: clamp(14px, 1vw, 16px);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+/* Subtle hover interaction */
+@media (hover: hover) and (pointer: fine) {
+    .taxonomy-item:hover {
+        background-color: #f3f4f2;
+    }
+
+    .taxonomy-item:hover .tax-rank {
+        color: var(--brand-green);
+    }
+}
+
+/* Live search matching state */
+.taxonomy-item.highlight {
+    background-color: #f9e8e6;
+}
+
+.taxonomy-item.highlight .tax-rank {
+    color: var(--bg-red);
+}
+
+/* Reduced motion accessibility */
+
+/* Right red panel — specimen details & controls */
+.specimen-card {
+    width: min(100%, 400px);
+    display: flex;
+    flex-direction: column;
+}
+
+.species-title {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(44px, 4vw, 64px);
+    font-weight: 500;
+    line-height: 1.06;
+    margin-bottom: clamp(28px, 5vh, 52px);
+}
+
+.specs-row {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 42px;
+}
+
+.diagram-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-right: 30px;
+    border-right: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.diagram-box img {
+    width: 76px;
+    height: 110px;
+    object-fit: contain;
+    filter: none;
+    mix-blend-mode: normal;
+}
+
+.diagram-box span {
+    font-size: 17px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.meta-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.meta-item i {
+    font-size: 32px;
+    color: var(--accent-sand);
+    margin-top: 1px;
+    flex-shrink: 0;
+}
+
+.meta-item:last-child i {
+    color: var(--text-light);
+}
+
+.meta-item small {
+    display: block;
+    font-size: 17px;
+    color: var(--text-light);
+    margin-bottom: 5px;
+}
+
+.meta-item span {
+    font-size: 17px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.specimen-price {
+    font-size: clamp(32px, 3vw, 46px);
+    font-weight: 700;
+    color: var(--accent-gold);
+    margin-bottom: 28px;
+    line-height: 1.2;
+}
+
+/* Interactive Toggle Switches */
+.toggles-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: fit-content;
+    min-height: 34px;
+    border-radius: 6px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.toggle-row:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.toggle-row:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 5px;
+}
+
+.toggle-switch {
+    width: 40px;
+    height: 24px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.32);
+    position: relative;
+    flex-shrink: 0;
+    transition: background-color 0.25s ease;
+}
+
+.toggle-knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    transition: transform 0.25s ease;
+}
+
+.toggle-row.active .toggle-switch {
+    background-color: var(--accent-sand);
+}
+
+.toggle-row.active .toggle-knob {
+    transform: translateX(16px);
+}
+
+.toggle-label {
+    font-size: 17px;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+/* Primary CTA Button */
+.btn-collect {
+    width: min(100%, 270px);
+    min-height: 60px;
+    border-radius: 12px;
+    border: none;
+    background-color: var(--accent-sand);
+    color: var(--text-dark);
+    font-family: "Inter", sans-serif;
+    font-size: 19px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.btn-collect:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 5px;
+}
+
+.btn-collect:hover {
+    background-color: var(--accent-sand-hover);
+}
+
+.btn-collect:active {
+    transform: scale(0.97);
+}
+
+/* Toast Notification */
+
+.top-alert {
+    --toast-accent: #15803d;
+    --toast-duration: 4000ms;
+
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 10px 14px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background-color: #ffffff;
+    color: var(--text-dark);
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -16px);
+
+    transition: opacity 0.25s ease,
+        transform 0.25s ease;
+
+    z-index: 1000;
+}
+
+.top-alert.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+}
+
+/* Notification variants */
+
+.top-alert[data-type="success"] {
+    --toast-accent: #15803d;
+}
+
+.top-alert[data-type="info"] {
+    --toast-accent: #1d4ed8;
+}
+
+.top-alert[data-type="warning"] {
+    --toast-accent: #b45309;
+}
+
+.top-alert[data-type="error"] {
+    --toast-accent: #b91c1c;
+}
+
+.top-alert[data-type="neutral"] {
+    --toast-accent: #64748b;
+}
+
+/* Notification icon */
+
+.toast-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--toast-accent);
+}
+
+.toast-icon i {
+    font-size: 20px;
+}
+
+/* Notification message */
+
+.toast-message {
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Close button */
+
+.toast-close {
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    background-color: transparent;
+    border: none;
+    border-radius: 5px;
+    color: #64748b;
+    font-size: 18px;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.toast-close:hover {
+    background-color: #f3f4f6;
+}
+
+.toast-close:focus-visible {
+    outline: 2px solid var(--toast-accent);
+    outline-offset: 2px;
+}
+
+/* Dismissal progress */
+
+.toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--toast-accent);
+    opacity: 0.65;
+    transform-origin: left;
+    transform: scaleX(0);
+}
+
+.toast-progress.is-running {
+    animation: toastCountdown var(--toast-duration) linear forwards;
+}
+
+@keyframes toastCountdown {
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 767px) {
+    .top-alert {
+        top: 12px;
+        padding: 8px 12px;
+        gap: 8px;
+    }
+
+    .toast-message {
+        font-size: 12px;
+    }
+}
+
+/* Reduced motion preference */
+
+/* Responsive components */
+
+.mobile-menu-toggle,
+.classification-toggle {
+    display: none;
+}
+
+/* Desktop & laptop responsiveness */
+
+@media (min-width: 1024px) and (max-width: 1440px) {
+
+    .top-nav {
+        padding: 28px 3.4%;
+    }
+
+    .nav-left-group {
+        gap: clamp(24px, 4vw, 58px);
+    }
+
+    .search-pill {
+        width: clamp(180px, 20vw, 290px);
+        height: 46px;
+        padding: 0 16px;
+        gap: 14px;
+    }
+
+    .search-pill input {
+        min-width: 0;
+        font-size: 15px;
+    }
+
+    .search-pill i {
+        font-size: 20px;
+    }
+
+    .nav-right-group {
+        gap: clamp(16px, 1.8vw, 26px);
+    }
+
+    .nav-right-group a {
+        font-size: 14px;
+    }
+
+    .panel-left,
+    .panel-right {
+        flex-shrink: 0;
+    }
+
+    .panel-left {
+        padding: 110px 14% 40px 4%;
+    }
+
+    .panel-right {
+        padding: 110px 3% 40px 17%;
+    }
+
+    .classification-wrap {
+        gap: clamp(20px, 3vw, 42px);
+    }
+
+    .vertical-title {
+        font-size: clamp(34px, 3.5vw, 50px);
+    }
+
+    .taxonomy-list {
+        width: clamp(150px, 14vw, 200px);
+    }
+
+    .taxonomy-item {
+        padding: 11px 8px;
+    }
+
+    .taxonomy-item:not(:last-child)::after {
+        left: 27px;
+        right: 8px;
+    }
+
+    .tax-rank {
+        font-size: 15px;
+    }
+
+    .tax-value {
+        font-size: 14px;
+    }
+
+    .cloche-centerpiece {
+        width: min(29vw, 53vh);
+        height: 68vh;
+    }
+
+    .specimen-card {
+        min-width: 0;
+    }
+
+    .species-title {
+        font-size: clamp(38px, 3.8vw, 54px);
+        margin-bottom: 28px;
+    }
+
+    .specs-row {
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+
+    .diagram-box {
+        padding-right: 16px;
+    }
+
+    .diagram-box img {
+        width: 54px;
+        height: 80px;
+    }
+
+    .diagram-box span {
+        font-size: 14px;
+    }
+
+    .meta-list {
+        gap: 14px;
+    }
+
+    .meta-item {
+        gap: 10px;
+    }
+
+    .meta-item i {
+        font-size: 24px;
+    }
+
+    .meta-item small,
+    .meta-item span {
+        font-size: 14px;
+    }
+
+    .meta-item span {
+        white-space: normal;
+    }
+
+    .specimen-price {
+        font-size: clamp(32px, 3vw, 42px);
+        margin-bottom: 18px;
+    }
+
+    .toggles-group {
+        gap: 6px;
+        margin-bottom: 20px;
+    }
+
+    .toggle-row {
+        min-height: 36px;
+    }
+
+    .toggle-label {
+        font-size: 14px;
+    }
+
+    .btn-collect {
+        min-height: 50px;
+        font-size: 16px;
+    }
+}
+
+/* Tablet responsiveness */
+
+@media (max-width: 1023px) {
+    .mobile-menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        border: 1px solid var(--border-soft);
+        border-radius: 10px;
+        background-color: transparent;
+        color: var(--brand-green);
+        font-size: 24px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+
+    .mobile-menu-toggle:focus-visible {
+        outline: 2px solid var(--brand-green);
+        outline-offset: 3px;
+    }
+
+    .nav-right-group {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        background-color: var(--bg-white);
+        border: 1px solid var(--border-soft);
+        border-radius: 12px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        z-index: 30;
+    }
+
+    .nav-right-group.is-open {
+        display: flex;
+    }
+
+    .nav-right-group a {
+        color: var(--text-dark);
+        font-size: 15px;
+        padding: 12px 16px;
+        border-radius: 6px;
+        transition: background-color 0.2s ease;
+    }
+
+    .nav-right-group a::after {
+        display: none;
+    }
+
+    .classification-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 52px;
+        border: 1px solid var(--border-soft);
+        border-radius: 10px;
+        background-color: #ffffff;
+        color: var(--brand-green);
+        font-family: inherit;
+        font-weight: 600;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .classification-toggle i {
+        flex-shrink: 0;
+        transition: transform 0.2s ease;
+    }
+
+    .classification-toggle[aria-expanded="false"] i {
+        transform: rotate(-90deg);
+    }
+
+    .classification-toggle:focus-visible {
+        outline: 2px solid var(--brand-green);
+        outline-offset: 3px;
+    }
+
+    .taxonomy-list[hidden] {
+        display: none;
+    }
+
+    .taxonomy-item:not(:last-child)::after {
+        display: none;
+    }
+
+    .vertical-title {
+        display: none;
+    }
+
+    .meta-list {
+        gap: 14px;
+        min-width: 0;
+    }
+
+    .meta-item {
+        gap: 10px;
+    }
+
+    .meta-item i {
+        font-size: 24px;
+    }
+
+    .meta-item small,
+    .meta-item span {
+        font-size: 14px;
+    }
+
+    .meta-item span {
+        white-space: normal;
+    }
+
+    .diagram-box {
+        flex-shrink: 0;
+    }
+
+    .diagram-box span {
+        font-size: 14px;
+    }
+
+    .panel-right {
+        order: 2;
+        min-height: auto;
+        justify-content: center;
+    }
+
+    .panel-left {
+        order: 3;
+        width: 100%;
+        min-height: auto;
+        justify-content: center;
+    }
+
+    .classification-wrap {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .taxonomy-list {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .taxonomy-item {
+        min-width: 0;
+        border: 1px solid var(--border-soft);
+        border-radius: 8px;
+    }
+
+    .tax-rank {
+        margin-bottom: 4px;
+    }
+
+    .tax-value {
+        overflow-wrap: anywhere;
+    }
+
+    .btn-collect {
+        width: 100%;
+        min-height: 52px;
+        font-size: 16px;
+        border-radius: 10px;
+    }
+
+    .cloche-centerpiece {
+        position: relative;
+        order: 1;
+        left: auto;
+        top: auto;
+        transform: none;
+        background-color: var(--bg-white);
+    }
+
+    .cloche-centerpiece img {
+        width: 100%;
+        object-fit: contain;
+    }
+
+    .cloche-centerpiece::before {
+        display: none;
+    }
+
+    .specimen-card {
+        min-width: 0;
+    }
+
+    .species-title {
+        margin-bottom: 28px;
+        line-height: 1.1;
+    }
+
+    .specs-row {
+        margin-bottom: 28px;
+    }
+
+    .specimen-price {
+        font-size: 36px;
+        margin-bottom: 18px;
+    }
+
+    .toggles-group {
+        margin-bottom: 22px;
+    }
+
+    .toggle-row {
+        min-height: 44px;
+    }
+
+    .toggle-label {
+        font-size: 15px;
+    }
+
+    .top-nav {
+        position: relative;
+        order: 0;
+        width: 100%;
+        background-color: var(--bg-white);
+        border-bottom: 1px solid var(--border-soft);
+    }
+
+    .brand-logo {
+        flex-shrink: 0;
+    }
+
+    .search-pill {
+        padding: 0 16px;
+        gap: 12px;
+    }
+
+    .search-pill input {
+        min-width: 0;
+    }
+
+    .search-pill i {
+        font-size: 20px;
+    }
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1023px) {
+
+    .split-screen {
+        flex-wrap: wrap;
+        align-content: flex-start;
+        background-color: var(--bg-white);
+    }
+
+    .top-nav {
+        padding: 22px 4%;
+        gap: 20px;
+    }
+
+    .nav-left-group {
+        width: auto;
+        flex: 1;
+        min-width: 0;
+        gap: clamp(24px, 5vw, 48px);
+    }
+
+    .brand-logo {
+        font-size: 28px;
+    }
+
+    .search-pill {
+        width: min(100%, 280px);
+        height: 44px;
+    }
+
+    .search-pill input {
+        font-size: 15px;
+    }
+
+    .mobile-menu-toggle:hover {
+        background-color: #eeeeee;
+    }
+
+    .nav-right-group {
+        right: 4%;
+        width: 240px;
+        padding: 12px;
+    }
+
+    .nav-right-group a:hover {
+        background-color: #f0f1ef;
+    }
+
+    .cloche-centerpiece {
+        width: 44%;
+        height: auto;
+        min-width: 0;
+        min-height: 540px;
+        padding: 32px 20px;
+    }
+
+    .cloche-centerpiece img {
+        height: auto;
+        max-height: 540px;
+    }
+
+    .panel-right {
+        width: 56%;
+        padding: 36px 4%;
+        flex-shrink: 0;
+    }
+
+    .specimen-card {
+        width: min(100%, 360px);
+    }
+
+    .species-title {
+        font-size: clamp(36px, 4.5vw, 46px);
+    }
+
+    .specs-row {
+        gap: 18px;
+    }
+
+    .diagram-box {
+        padding-right: 18px;
+    }
+
+    .diagram-box img {
+        width: 56px;
+        height: 82px;
+    }
+
+    .toggles-group {
+        gap: 6px;
+    }
+
+    .panel-left {
+        padding: 28px 4%;
+        flex-shrink: 0;
+        border-top: 1px solid var(--border-soft);
+    }
+
+    .classification-wrap {
+        width: 100%;
+        gap: 16px;
+    }
+
+    .classification-toggle {
+        padding: 14px 18px;
+        font-size: 18px;
+    }
+
+    .classification-toggle i {
+        font-size: 24px;
+    }
+
+    .taxonomy-list {
+        gap: 12px;
+    }
+
+    .taxonomy-item {
+        flex: 1 1 calc(50% - 6px);
+        padding: 14px 16px;
+    }
+
+    .tax-rank {
+        font-size: 15px;
+    }
+
+    .tax-value {
+        font-size: 14px;
+    }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 767px) {
+
+    .split-screen {
+        flex-direction: column;
+        background-color: var(--bg-white);
+    }
+
+    .top-nav {
+        padding: 16px 20px;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .nav-left-group {
+        display: contents;
+    }
+
+    .brand-logo {
+        order: 0;
+        font-size: 26px;
+    }
+
+    .mobile-menu-toggle {
+        order: 1;
+        margin-left: auto;
+    }
+
+    .mobile-menu-toggle:active {
+        background-color: #eeeeee;
+    }
+
+    .search-pill {
+        order: 2;
+        width: 100%;
+        height: 46px;
+    }
+
+    .search-pill input {
+        font-size: 16px;
+    }
+
+    .search-pill i {
+        flex-shrink: 0;
+    }
+
+    .nav-right-group {
+        left: 16px;
+        right: 16px;
+        width: auto;
+        padding: 10px;
+    }
+
+    .nav-right-group a {
+        min-height: 44px;
+    }
+
+    .nav-right-group a:hover,
+    .nav-right-group a:active {
+        background-color: #f0f1ef;
+    }
+
+    .cloche-centerpiece {
+        width: 100%;
+        height: clamp(340px, 85vw, 460px);
+        padding: 24px;
+    }
+
+    .cloche-centerpiece img {
+        max-width: 340px;
+        height: 100%;
+    }
+
+    .panel-right {
+        width: 100%;
+        padding: 32px 24px;
+    }
+
+    .specimen-card {
+        width: min(100%, 480px);
+    }
+
+    .species-title {
+        font-size: clamp(34px, 8vw, 46px);
+    }
+
+    .specs-row {
+        gap: 20px;
+    }
+
+    .diagram-box {
+        padding-right: 20px;
+    }
+
+    .diagram-box img {
+        width: 60px;
+        height: 90px;
+    }
+
+    .meta-item small {
+        margin-bottom: 4px;
+    }
+
+    .toggles-group {
+        gap: 4px;
+    }
+
+    .toggle-row {
+        max-width: 100%;
+        gap: 12px;
+    }
+
+    .btn-collect {
+        padding: 12px 16px;
+    }
+
+    .panel-left {
+        padding: 24px 20px 32px;
+    }
+
+    .classification-wrap {
+        width: min(100%, 480px);
+        gap: 14px;
+    }
+
+    .classification-toggle {
+        padding: 12px 16px;
+        gap: 10px;
+        font-size: 15px;
+    }
+
+    .classification-toggle i {
+        font-size: 22px;
+    }
+
+    .taxonomy-list {
+        gap: 10px;
+    }
+
+    .taxonomy-item {
+        flex: 1 1 calc(50% - 5px);
+        padding: 12px;
+    }
+
+    .tax-rank {
+        font-size: 14px;
+        gap: 8px;
+    }
+
+    .tax-value {
+        font-size: 13px;
+        padding-left: 15px;
+    }
+}
+
+/* EXTRA-SMALL MOBILE SCREENS */
+
+@media (max-width: 375px) {
+
+    .top-nav {
+        padding: 12px 16px;
+    }
+
+    .brand-logo {
+        font-size: 24px;
+    }
+
+    .cloche-centerpiece {
+        height: 320px;
+        padding: 20px;
+    }
+
+    .panel-right {
+        padding: 28px 20px;
+    }
+
+    .species-title {
+        font-size: 32px;
+    }
+
+    .specs-row {
+        gap: 14px;
+    }
+
+    .diagram-box {
+        padding-right: 14px;
+    }
+
+    .diagram-box img {
+        width: 50px;
+        height: 75px;
+    }
+
+    .meta-item {
+        gap: 8px;
+    }
+
+    .meta-item i {
+        font-size: 22px;
+    }
+
+    .specimen-price {
+        font-size: 32px;
+    }
+
+    .toggle-label {
+        font-size: 14px;
+    }
+
+    .panel-left {
+        padding: 20px 16px 28px;
+    }
+
+    .taxonomy-item {
+        flex-basis: 100%;
+    }
+}
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .nav-right-group a::after {
+        transition: none;
+    }
+
+    .taxonomy-item,
+    .tax-rank {
+        transition: none;
+    }
+
+    .top-alert,
+    .toast-close {
+        transition: none;
+    }
+
+    .toast-progress.is-running {
+        animation: none;
+    }
+}

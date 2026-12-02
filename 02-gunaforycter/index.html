@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gunaforycter — Signature Drinks & Culinary</title>
+    <meta name="description" content="Explore Gunaforycter's signature drinks and chef's special culinary creations." />
+
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Remix Icon CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+
+    <!-- CSS Linkup -->
+    <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+    <!-- Brand Header -->
+    <header class="brand-header" id="home">
+        <h1 class="brand-title">Gunaforycter</h1>
+
+        <div class="brand-divider">
+            <img src="./assets/images/logo.jpg" alt="Gunaforycter decorative emblem divider" class="brand-emblem-img" />
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-wrapper">
+        <!-- 4 Signature Drinks Row -->
+        <section class="drinks-grid" id="drinksSection" aria-label="Featured Beverages">
+            <!-- Card 1: Sunset Flame -->
+            <article class="drink-card active">
+                <span class="card-badge">
+                    <i class="ri-star-fill" aria-hidden="true"></i> Signature
+                </span>
+
+                <div class="drink-media">
+                    <img src="./assets/images/drink-1.jpg" alt="Sunset Flame tropical cocktail" class="drink-sunset" />
+                </div>
+
+                <div class="drink-info">
+                    <h2>Sunset Flame</h2>
+                    <p class="drink-tagline">Tropical & Refreshing</p>
+                    <span class="drink-rule" aria-hidden="true"></span>
+                    <p class="drink-price">$12.94</p>
+                </div>
+            </article>
+
+            <!-- Card 2: Tropical Passion -->
+            <article class="drink-card">
+                <div class="drink-media">
+                    <img src="./assets/images/drink-2.jpg" alt="Tropical Passion fruit cocktail" />
+                </div>
+
+                <div class="drink-info">
+                    <h2>Tropical Passion</h2>
+                    <p class="drink-tagline">Fruity & Exotic</p>
+                    <span class="drink-rule" aria-hidden="true"></span>
+                    <p class="drink-price">$11.04</p>
+                </div>
+            </article>
+
+            <!-- Card 3: Citrus Dawn -->
+            <article class="drink-card">
+                <div class="drink-media">
+                    <img src="./assets/images/drink-3.jpg" alt="Citrus Dawn sunrise drink" />
+                </div>
+
+                <div class="drink-info">
+                    <h2>Citrus Dawn</h2>
+                    <p class="drink-tagline">Citrusy & Energizing</p>
+                    <span class="drink-rule" aria-hidden="true"></span>
+                    <p class="drink-price">$10.13</p>
+                </div>
+            </article>
+
+            <!-- Card 4: Berry Breeze -->
+            <article class="drink-card">
+                <span class="card-badge badge-new">
+                    <span class="badge-dot" aria-hidden="true"></span> New
+                </span>
+
+                <div class="drink-media">
+                    <img src="./assets/images/drink-4.jpg" alt="Berry Breeze crushed ice drink" class="drink-berry" />
+                </div>
+
+                <div class="drink-info">
+                    <h2>Berry Breeze</h2>
+                    <p class="drink-tagline">Sweet & Cool</p>
+                    <span class="drink-rule" aria-hidden="true"></span>
+                    <p class="drink-price">$9.48</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- Chef's Special Banner -->
+        <section class="special-banner" id="foodMenu" aria-label="Chef's Special">
+            <div class="special-media">
+                <img src="./assets/images/special-dish.jpg" alt="Chef's special grilled steak and roasted vegetables" />
+            </div>
+
+            <div class="special-content">
+                <span class="special-kicker">CHEF'S SPECIAL</span>
+                <h2>Bouliauts for laguancns</h2>
+                <p class="special-subtitle">
+                    Experience our signature culinary creations.
+                </p>
+                <p class="special-desc">
+                    Meticulously crafted with premium ingredients to deliver exceptional
+                    flavors and an unforgettable dining experience. Perfect for sharing
+                    or savoring on your own.
+                </p>
+
+                <a href="#drinksSection" class="explore-btn" id="exploreBtn">
+                    <span>Explore Menu</span>
+                    <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                </a>
+            </div>
+
+            <img src="./assets/images/leaf-bg.jpg" alt="" aria-hidden="true" class="special-watermark" />
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <p class="footer-copy">© Gunaforycter 2025</p>
+
+            <nav class="footer-nav" aria-label="Footer Navigation">
+                <a href="#home">Explore</a>
+                <span class="nav-dot" aria-hidden="true"></span>
+                <a href="#foodMenu">Food Menu</a>
+                <span class="nav-dot" aria-hidden="true"></span>
+                <a href="#drinksSection">Drinks</a>
+                <span class="nav-dot" aria-hidden="true"></span>
+                <a href="#" id="reservationLink">Reservations</a>
+            </nav>
+
+            <div class="footer-social">
+                <span>Follow Us</span>
+                <div class="social-icons">
+                    <a href="#" aria-label="Instagram"><i class="ri-instagram-line" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="ri-facebook-fill" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="ri-twitter-fill" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="menu-toast" id="menuToast">
+        <i class="toast-icon ri-information-line" id="toastIcon" aria-hidden="true"></i>
+
+        <p id="toastMessage" role="status" aria-live="polite"></p>
+
+        <button type="button" id="toastClose" class="toast-close" aria-label="Dismiss notification">
+            <i class="ri-close-line" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <!-- JS Linkup -->
+    <script src="./script.js"></script>
+</body>
+
+</html>
