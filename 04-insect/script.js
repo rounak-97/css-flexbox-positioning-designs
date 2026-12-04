@@ -57,17 +57,17 @@ const toggleUnderside = document.getElementById("toggleUnderside");
 
 const specimenViews = {
   default: {
-    image: "./assets/images/beetle-main.png",
+    image: "./assets/images/beetle-main.webp",
     alt: "Pachyteria equestris in glass cloche",
     message: "Default view restored",
   },
   antennae: {
-    image: "./assets/images/beetle-antennae.png",
+    image: "./assets/images/beetle-antennae.webp",
     alt: "Detailed antennae of Pachyteria equestris",
     message: "Antennae view enabled",
   },
   underside: {
-    image: "./assets/images/beetle-underside.png",
+    image: "./assets/images/beetle-underside.webp",
     alt: "Underside of Pachyteria equestris",
     message: "Underside view enabled",
   },
@@ -77,6 +77,14 @@ let activeView = "default";
 let displayedView = "default";
 let viewTimer;
 let currentRequest = 0;
+
+// Preload alternate specimen images after initial loading
+window.addEventListener("load", function () {
+  for (const view of ["antennae", "underside"]) {
+    const image = new Image();
+    image.src = specimenViews[view].image;
+  }
+});
 
 function updateSwitches() {
   if (activeView === "antennae") {
@@ -108,9 +116,11 @@ function setSpecimenView(view) {
   const image = new Image();
   const request = ++currentRequest;
 
-  // Keep the last working image until the requested image loads.
+  // Start the transition only when the next image is ready
   image.onload = function () {
     if (request !== currentRequest) return;
+
+    specimenImg.classList.add("fading");
 
     viewTimer = setTimeout(function () {
       displayedView = view;
