@@ -6,39 +6,39 @@ const PRODUCT_PRICE = 560;
 // Product images by color
 const colorAssets = {
   beige: {
-    main: "./assets/images/jacket-beige.jpg",
+    main: "./assets/images/jacket-beige.webp",
     features: [
-      "./assets/images/feat-1-beige.jpg",
-      "./assets/images/feat-2-beige.jpg",
-      "./assets/images/feat-3-beige.jpg",
-      "./assets/images/feat-4-beige.jpg",
+      "./assets/images/feat-1-beige.webp",
+      "./assets/images/feat-2-beige.webp",
+      "./assets/images/feat-3-beige.webp",
+      "./assets/images/feat-4-beige.webp",
     ],
   },
   red: {
-    main: "./assets/images/jacket-red.jpg",
+    main: "./assets/images/jacket-red.webp",
     features: [
-      "./assets/images/feat-1-red.jpg",
-      "./assets/images/feat-2-red.jpg",
-      "./assets/images/feat-3-red.jpg",
-      "./assets/images/feat-4-red.jpg",
+      "./assets/images/feat-1-red.webp",
+      "./assets/images/feat-2-red.webp",
+      "./assets/images/feat-3-red.webp",
+      "./assets/images/feat-4-red.webp",
     ],
   },
   black: {
-    main: "./assets/images/jacket-black.jpg",
+    main: "./assets/images/jacket-black.webp",
     features: [
-      "./assets/images/feat-1-black.jpg",
-      "./assets/images/feat-2-black.jpg",
-      "./assets/images/feat-3-black.jpg",
-      "./assets/images/feat-4-black.jpg",
+      "./assets/images/feat-1-black.webp",
+      "./assets/images/feat-2-black.webp",
+      "./assets/images/feat-3-black.webp",
+      "./assets/images/feat-4-black.webp",
     ],
   },
   white: {
-    main: "./assets/images/jacket-white.jpg",
+    main: "./assets/images/jacket-white.webp",
     features: [
-      "./assets/images/feat-1-white.jpg",
-      "./assets/images/feat-2-white.jpg",
-      "./assets/images/feat-3-white.jpg",
-      "./assets/images/feat-4-white.jpg",
+      "./assets/images/feat-1-white.webp",
+      "./assets/images/feat-2-white.webp",
+      "./assets/images/feat-3-white.webp",
+      "./assets/images/feat-4-white.webp",
     ],
   },
 };
@@ -98,6 +98,21 @@ const featureImgList = [
   document.getElementById("feat4"),
 ];
 
+// Preload alternate product images
+window.addEventListener("load", function () {
+  for (const color of Object.keys(colorAssets)) {
+    if (color === "beige") continue;
+
+    const assets = colorAssets[color];
+
+    for (const src of [assets.main, ...assets.features]) {
+      const image = new Image();
+      image.fetchPriority = "low";
+      image.src = src;
+    }
+  }
+});
+
 // Update product images
 function selectColor(newColor) {
   currentColor = newColor;
@@ -118,7 +133,7 @@ function selectColor(newColor) {
       featureImgList[i].src = selectedAssets.features[i];
     }
     mainJacketImg.classList.remove("fading");
-  }, 120);
+  }, 60);
 }
 
 // Color Selection

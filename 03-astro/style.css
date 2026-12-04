@@ -455,7 +455,7 @@ body {
   object-fit: contain;
   transition:
     transform 0.15s ease-out,
-    opacity 0.18s ease;
+    opacity 0.1s ease;
 }
 
 .jacket-stage img.fading {
