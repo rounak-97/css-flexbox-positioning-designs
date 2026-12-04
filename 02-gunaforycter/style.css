@@ -261,7 +261,7 @@ body {
 }
 
 /* Chef's Special Banner */
-.special-banner {
+.chefs-special {
     position: relative;
     width: 100%;
     background: linear-gradient(135deg, #111111 0%, #0b0b0b 100%);
@@ -296,7 +296,7 @@ body {
     transition: transform 0.4s ease;
 }
 
-.special-banner:hover .special-media img {
+.chefs-special:hover .special-media img {
     transform: scale(1.24);
 }
 
@@ -563,7 +563,7 @@ body {
         font-size: 22px;
     }
 
-    .special-banner {
+    .chefs-special {
         padding: 28px 24px;
         gap: 24px;
     }
@@ -626,7 +626,7 @@ body {
         height: 300px;
     }
 
-    .special-banner {
+    .chefs-special {
         flex-direction: column;
         padding: 32px 32px 350px;
         gap: 24px;
@@ -725,7 +725,7 @@ body {
         padding: 4px 9px;
     }
 
-    .special-banner {
+    .chefs-special {
         padding: 24px 20px 350px;
     }
 
@@ -848,7 +848,7 @@ body {
         height: 260px;
     }
 
-    .special-banner {
+    .chefs-special {
         padding-left: 16px;
         padding-right: 16px;
     }
