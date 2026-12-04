@@ -3,7 +3,6 @@ const themeBtn = document.getElementById("themeBtn");
 const themeIcon = themeBtn.querySelector("i");
 const themeLabel = themeBtn.querySelector("span");
 
-const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
 const themeKey = "a2-hub-theme";
 
 let savedTheme;
@@ -33,10 +32,8 @@ function applyTheme(isDark) {
 // Set initial theme
 if (savedTheme === "dark") {
   applyTheme(true);
-} else if (savedTheme === "light") {
-  applyTheme(false);
 } else {
-  applyTheme(systemTheme.matches);
+  applyTheme(false);
 }
 
 // Switch theme on button click
@@ -54,12 +51,5 @@ themeBtn.addEventListener("click", function () {
     localStorage.setItem(themeKey, savedTheme);
   } catch {
     // Theme still works without storage.
-  }
-});
-
-// Follow system theme when no preference is saved
-systemTheme.addEventListener("change", function (event) {
-  if (savedTheme !== "dark" && savedTheme !== "light") {
-    applyTheme(event.matches);
   }
 });
