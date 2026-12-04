@@ -4,8 +4,8 @@ A collection of four interactive and responsive frontend designs recreated as pa
 
 ## Project Links
 
-- **GitHub Repository:** [View Source Code](REPOSITORY_URL)
-- **Live Demo:** [View Live Project](DEPLOYMENT_URL)
+- **GitHub Repository:** [View Source Code](https://github.com/rounak-97/css-flexbox-positioning-designs)
+- **Live Demo:** [View Live Project](https://css-flexbox-positioning-designs.vercel.app/)
 
 ## Project Overview
 
@@ -146,7 +146,7 @@ Assignment Two Designs/
 1. Clone the repository:
 
    ```bash
-   git clone REPOSITORY_URL
+   git clone https://github.com/rounak-97/css-flexbox-positioning-designs.git
    ```
 
 2. Open the project folder in Visual Studio Code.
