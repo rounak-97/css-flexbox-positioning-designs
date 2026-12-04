@@ -192,7 +192,7 @@ body {
     height: 100%;
     object-fit: contain;
     filter: none;
-    transition: opacity 0.2s ease,
+    transition: opacity 0.08s ease,
         transform 0.25s ease;
 }
 

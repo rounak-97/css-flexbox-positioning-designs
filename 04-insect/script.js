@@ -76,6 +76,7 @@ const specimenViews = {
 let activeView = "default";
 let displayedView = "default";
 let viewTimer;
+let currentRequest = 0;
 
 function updateSwitches() {
   if (activeView === "antennae") {
@@ -119,7 +120,7 @@ function setSpecimenView(view) {
       specimenImg.classList.remove("fading");
 
       showAlert(next.message, view === "default" ? "neutral" : "info");
-    }, 140);
+    }, 70);
   };
 
   image.onerror = function () {
